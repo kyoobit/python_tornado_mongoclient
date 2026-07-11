@@ -1,3 +1,6 @@
+import sys
+
+from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -5,7 +8,11 @@ import pytest
 # https://www.tornadoweb.org/en/stable/
 import tornado
 
-from app import make_app
+# Make sure the project root and src are part of the system import path
+sys.path.append(f"{Path(__file__).resolve().parent.parent}")
+sys.path.append(f"{Path(__file__).resolve().parent.parent}/src")
+
+from src.app import make_app
 
 
 # https://www.tornadoweb.org/en/stable/testing.html

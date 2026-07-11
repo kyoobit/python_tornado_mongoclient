@@ -1,12 +1,18 @@
+import sys
 import unittest
 
 from datetime import datetime, timezone
+from pathlib import Path
 
 import pytest
 
 import tornado
 
-from mongo_jsonencoder import ExtendedJSONEncoder
+# Make sure the project root and src are part of the system import path
+sys.path.append(f"{Path(__file__).resolve().parent.parent}")
+sys.path.append(f"{Path(__file__).resolve().parent.parent}/src")
+
+from src.mongo_jsonencoder import ExtendedJSONEncoder
 
 
 # https://docs.python.org/3/library/unittest.html#unittest.TestCase
