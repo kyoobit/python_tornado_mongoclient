@@ -182,6 +182,12 @@ class TestOperatorValue(unittest.TestCase):
             self.assertEqual(field, "field")
             self.assertEqual(value, {operator: ["value"]})
 
+    def test_logical_operator_both_in_and_nin(self):
+        field, value = operator_value("field", "$in:a,b;$nin:c,d")
+        print(f"field: {field!r}, value: {value!r}")
+        self.assertEqual(field, "field")
+        self.assertEqual(value, {"$in": ["a","b"], "$nin": ["c","d"]})
+
     def test_element_operator_exists(self):
         field, value = operator_value("field", "$exists:value")
         print(f"field: {field!r}, value: {value!r}")

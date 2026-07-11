@@ -10,6 +10,17 @@ from bson.objectid import ObjectId
 def operator_value(field: str, value: str):
     """Expand operator string values"""
 
+    # Catch combined values
+    # field=$in:a,b;$nin:c,d' ---> {"field": {"$in": ["a","b"], "$nin": ["c","d"]}}
+    # NOTE: last key value wins, field=$in:a,b;$in:c,d' == "$in": ["c","d"]
+    # not "$in": ["a","b","c","d"], use field=$in:a,b,c,d' instead
+    if str(value).find(";") != -1:
+        combined_values = {}
+        for v in value.split(";"):
+            field, v = operator_value(field, v)
+            combined_values.update(**v)
+        return field, combined_values
+
     # Catch nested field conversion
     if field.startswith("$nested:"):
         field = field.split(":", 1)[-1]
