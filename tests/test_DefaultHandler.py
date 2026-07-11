@@ -1,6 +1,14 @@
+import sys
+
+from pathlib import Path
+
 import tornado
 
-from app import make_app
+# Make sure the project root and src are part of the system import path
+sys.path.append(f"{Path(__file__).resolve().parent.parent}")
+sys.path.append(f"{Path(__file__).resolve().parent.parent}/src")
+
+from src.app import make_app
 
 
 class TestDefaultHandler(tornado.testing.AsyncHTTPTestCase):

@@ -1,6 +1,8 @@
+import sys
 import unittest
 
 from datetime import datetime
+from pathlib import Path
 
 # https://pymongo.readthedocs.io/en/stable/
 from bson.objectid import ObjectId
@@ -8,7 +10,11 @@ from bson.errors import InvalidId
 
 import pytest
 
-from mongo_operator import operator_value
+# Make sure the project root and src are part of the system import path
+sys.path.append(f"{Path(__file__).resolve().parent.parent}")
+sys.path.append(f"{Path(__file__).resolve().parent.parent}/src")
+
+from src.mongo_operator import operator_value
 
 
 # https://docs.python.org/3/library/unittest.html#unittest.TestCase

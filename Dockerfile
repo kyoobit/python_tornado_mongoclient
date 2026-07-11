@@ -3,6 +3,9 @@
 # podman run --rm --detach --tty --publish 8892:8892/tcp --name mongoclient tornado-mongoclient:v1 --verbose
 FROM docker.io/library/python:slim
 
+# Add the mongoclient user account
+RUN adduser --disabled-password --disabled-login --no-create-home mongoclient
+
 # Set the working directory to /app
 WORKDIR /app
 
@@ -10,14 +13,10 @@ WORKDIR /app
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
 # Add the Python files for the application
-COPY pyproject.toml uv.lock README.md *.py ./
+COPY pyproject.toml uv.lock README.md src/*.py ./
 
 # Install Python dependencies
 RUN uv sync --frozen --no-cache --no-dev
-
-# Add a user account
-# No need to run as root in the container
-RUN adduser --disabled-password --disabled-login --no-create-home mongoclient
 
 # No need to run as root in the container
 USER mongoclient

@@ -8,21 +8,19 @@ SHELL := /bin/sh
 install: pyproject.toml uv.lock ## Install the application requirements
 	# Set the python version in `.python-version'
 	# Report the `uv' version or install `uv' when missing
-	# https://docs.astral.sh/uv/reference/cli/
+	uv --version || curl -LsSf https://astral.sh/uv/install.sh | sh
+	# Install the Python requirements using `uv' in the virtual environment
+	# Use --frozen for the exact version used in the uv.lock file
+	uv sync --frozen
+
+install-dev: pyproject.toml uv.lock ## Install the application requirements
+	# Set the python version in `.python-version'
+	# Report the `uv' version or install `uv' when missing
 	uv --version || curl -LsSf https://astral.sh/uv/install.sh | sh
 	# Install the Python requirements using `uv' in the virtual environment
 	# Include the development dependencies used for additional CI/CD checks
-	# Use --frozen for the exact version used in the uv.lock file
-	# https://docs.astral.sh/uv/reference/cli/#uv-sync
-	uv sync --frozen
-
-update: pyproject.toml uv.lock ## Update the application requirements
-	# Upgrade the Python requirements using `uv' in the virtual environment
-	# https://docs.astral.sh/uv/reference/cli/#uv-sync
-	# --all-extras  Include all optional dependencies
-	# --all-groups  Include dependencies from all dependency groups
-	# --upgrade     Allow package upgrades, ignoring pinned versions
-	uv sync --all-extras --all-groups --upgrade
+	# Upgrade as packages become available (Use --frozen for the exact version)
+	uv sync --all-extras --dev --upgrade
 
 format: ## (Re)Format the application files
 	# (Re)Format the application files
@@ -45,7 +43,7 @@ depcheck: ## Dependency check for known vulnerabilities
 	uv audit --verbose --no-cache
 	# Check for issues with dependencies using deptry
 	# https://deptry.com/usage/
-	uv run deptry --config pyproject.toml .
+	uv run deptry --config pyproject.toml src/
 
 secscan: ## Run a source code security analyzer
 	# Analyze the application files using bandit

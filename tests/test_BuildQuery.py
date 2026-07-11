@@ -1,12 +1,18 @@
+import sys
 import unittest
 
 from datetime import datetime
+from pathlib import Path
 from unittest.mock import MagicMock
 
 # https://pymongo.readthedocs.io/en/stable/
 from bson.objectid import ObjectId
 
-from mongo_query import build_query
+# Make sure the project root and src are part of the system import path
+sys.path.append(f"{Path(__file__).resolve().parent.parent}")
+sys.path.append(f"{Path(__file__).resolve().parent.parent}/src")
+
+from src.mongo_query import build_query
 
 
 # https://docs.python.org/3/library/unittest.html#unittest.TestCase
