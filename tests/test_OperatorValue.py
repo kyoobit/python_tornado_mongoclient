@@ -133,6 +133,12 @@ class TestOperatorValue(unittest.TestCase):
         self.assertIsInstance(value["$gte"], datetime)
         self.assertIsInstance(value["$lte"], datetime)
 
+    def test_array_operator_all(self):
+        field, value = operator_value("field", "$all:a,b,c")
+        print(f"field: {field!r}, value: {value!r}")
+        self.assertEqual(field, "field")
+        self.assertEqual(value, {"$all": ["a", "b", "c"]})
+
     def test_comparison_operators(self):
         for operator in [
             "$lte",

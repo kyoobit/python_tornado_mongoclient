@@ -154,7 +154,9 @@ def operator_value(field: str, value: str):
         # case '$near'
         # case '$nearSphere'
         # Array operators
-        # case '$all'
+        case "$all":
+            # https://docs.mongodb.com/manual/reference/operator/query/all/
+            return field, {"$all": value.split(",")}
         # case '$elemMatch'
         # case '$size'
         # Bitwise operators
