@@ -9,6 +9,7 @@ import tornado.web
 
 from mongo_jsonencoder import ExtendedJSONEncoder
 from mongo_operator import operator_value
+from bson.errors import InvalidId
 
 
 class InsertOneHandler(tornado.web.RequestHandler):
@@ -40,6 +41,10 @@ class InsertOneHandler(tornado.web.RequestHandler):
                 document[key] = value
             logging.debug(f"{name} get - document: {document!r}")
         except ValueError as err:
+            logging.warning(f"{name} get - {err!r}")
+            self.set_status(400)
+            return
+        except InvalidId as err:
             logging.warning(f"{name} get - {err!r}")
             self.set_status(400)
             return
