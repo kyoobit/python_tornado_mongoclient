@@ -37,6 +37,7 @@ class TestOperatorValue(unittest.TestCase):
         # https://pymongo.readthedocs.io/en/stable/api/bson/errors.html#bson.errors.InvalidId
         with pytest.raises(InvalidId):
             field, value = operator_value("_id", "an invalid _id")
+            print(f"{field!r}: {value!r}")
 
     def test_bool_true(self):
         field, value = operator_value("field", "true")

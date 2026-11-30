@@ -1,6 +1,7 @@
 import logging
 
-from datetime import datetime, timezone
+from datetime import datetime, UTC
+from os import urandom
 from urllib.parse import unquote_plus
 
 # https://pymongo.readthedocs.io/en/stable/
@@ -29,8 +30,16 @@ def operator_value(field: str, value: str):
         return field1, {field2: value}
 
     # Catch ObjectId conversion
+    # https://www.mongodb.com/docs/manual/reference/method/objectid/
     # https://pymongo.readthedocs.io/en/stable/api/bson/objectid.html#bson.objectid.ObjectId
+    # a 4-byte value representing the seconds since the Unix epoch
+    # a 5-byte random value
+    # a 3-byte counter, starting with a random value
     if field == "_id" and isinstance(value, str):
+        # Use a random 12 bytes provided by the underlying OS
+        # https://docs.python.org/3/library/os.html#os.urandom
+        if value == "random":
+            return field, ObjectId(urandom(12))
         return field, ObjectId(value)
 
     # Catch bool conversion
@@ -76,7 +85,7 @@ def operator_value(field: str, value: str):
             value = None
         case "$now":
             # Set the value to current UTC date/time
-            value = datetime.now(tz=timezone.utc)
+            value = datetime.now(tz=UTC)
         case _:
             pass
 

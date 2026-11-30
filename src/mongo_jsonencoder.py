@@ -145,4 +145,4 @@ class ExtendedJSONEncoder(json.JSONEncoder):
         except Exception as error:
             print("ExtendedJSONEncoder - Failed to convert obj")
             print(f"{type(obj)}: {error!r}")
-            return str(type(obj)).replace("'", "")
+            raise

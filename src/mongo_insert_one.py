@@ -1,7 +1,7 @@
 import logging
 import json
 
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
 
 # https://www.tornadoweb.org/en/stable/
@@ -46,7 +46,7 @@ class InsertOneHandler(tornado.web.RequestHandler):
         except BaseException:
             raise
         # Enforce using "now" for mtime
-        now = datetime.now(tz=timezone.utc)
+        now = datetime.now(tz=UTC)
         document.update(mtime=now)
         # Enforce using "now" for ctime when not set
         if document.get("ctime") is None:

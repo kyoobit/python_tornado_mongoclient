@@ -1,7 +1,7 @@
 import logging
 import json
 
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
 
 # https://pymongo.readthedocs.io/en/stable/
@@ -63,7 +63,7 @@ class UpdateOneHandler(tornado.web.RequestHandler):
         except BaseException:
             raise
         # Enforce using "now" for mtime
-        now = datetime.now(tz=timezone.utc)
+        now = datetime.now(tz=UTC)
         update.update(mtime=now)
         # Add update to the document
         document.update(update={"$set": update})

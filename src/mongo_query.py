@@ -23,7 +23,7 @@ def build_query(settings, request):
     # Remove known query option key/values from the arguments
     query = copy.deepcopy(settings.get("default_query_options", {}))
     for key in ["limit", "projection", "skip", "sort"]:
-        if key in arguments.keys():
+        if key in arguments:
             value = arguments.pop(key)
             # Do not pass on empty values
             if value != "":
@@ -59,7 +59,7 @@ def build_query(settings, request):
             query_filter[key] = arguments.get(key)
 
         # Key does NOT exist in arguments and default value is NOT None
-        elif key not in arguments.keys() and value is not None:
+        elif key not in arguments and value is not None:
             logging.debug(f"{prefix} - setting: {key!r} to: {value!r} in query_filter")
             query_filter[key] = value
 

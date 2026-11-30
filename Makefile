@@ -28,7 +28,10 @@ format: ## (Re)Format the application files
 
 lint: ## Lint the application files
 	# (Use --fix to automatically fix issues where possible)
-	uv run ruff check .
+	# Ignoring these lint test as fine for this lowly human:
+	#   I001 Import block organization
+	# LOG015 debug() call on root logger
+	uv run ruff check . --ignore I001,LOG015
 
 test: ## Test the application
 	# Test the application

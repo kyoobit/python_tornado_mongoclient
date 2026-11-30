@@ -1,7 +1,7 @@
 import sys
 import unittest
 
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
 
 import pytest
@@ -19,14 +19,14 @@ from src.mongo_jsonencoder import ExtendedJSONEncoder
 class TestJSONEncoder(unittest.TestCase):
     def test_encoding_bytes(self):
         encoder = ExtendedJSONEncoder()
-        value = encoder.default("value".encode())
+        value = encoder.default(b"value")
         print(f"value: {value!r}")
         # Check the query values for expected values
         self.assertEqual(value, "value")
 
     def test_encoding_datetime(self):
         encoder = ExtendedJSONEncoder()
-        dt = datetime.now(tz=timezone.utc)
+        dt = datetime.now(tz=UTC)
         dt = dt.replace(microsecond=0)
         value = encoder.default(dt)
         print(f"value: {value!r}")
