@@ -88,6 +88,7 @@ class TestInsertOneHandler(tornado.testing.AsyncHTTPTestCase):
             print(f"response_json: {response_json!r}")
             # Check response JSON for expected values
             self.assertEqual(response_json.get("count"), 1)
+            self.assertIsNotNone(response_json["document"]["btime"])
             self.assertIsNotNone(response_json["document"]["ctime"])
             self.assertIsNotNone(response_json["document"]["mtime"])
             self.assertIsInstance(response_json["result"][0], dict)
@@ -107,6 +108,7 @@ class TestInsertOneHandler(tornado.testing.AsyncHTTPTestCase):
             print(f"response_json: {response_json!r}")
             # Check response JSON for expected values
             self.assertEqual(response_json.get("count"), 1)
+            self.assertIsNotNone(response_json["document"]["btime"])
             self.assertIsNotNone(response_json["document"]["ctime"])
             self.assertIsNotNone(response_json["document"]["mtime"])
             self.assertEqual(response_json["document"]["key"], "value")
@@ -127,6 +129,7 @@ class TestInsertOneHandler(tornado.testing.AsyncHTTPTestCase):
             print(f"response_json: {response_json!r}")
             # Check response JSON for expected values
             self.assertEqual(response_json.get("count"), 1)
+            self.assertIsNotNone(response_json["document"]["btime"])
             self.assertEqual(response_json["document"]["ctime"], "2025-11-21T08:13:00")
             self.assertIsNotNone(response_json["document"]["mtime"])
             self.assertEqual(response_json["document"]["key"], "value")
@@ -169,6 +172,7 @@ class TestInsertOneHandler(tornado.testing.AsyncHTTPTestCase):
 
             # Check response JSON for expected values
             self.assertEqual(response_json.get("count"), 1)
+            self.assertIsNotNone(response_json["document"]["btime"])
             self.assertIsNotNone(response_json["document"]["ctime"])
             self.assertIsNotNone(response_json["document"]["mtime"])
             self.assertEqual(response_json["document"]["key"], "value")

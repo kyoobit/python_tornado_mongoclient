@@ -53,7 +53,9 @@ class InsertOneHandler(tornado.web.RequestHandler):
         # Enforce using "now" for mtime
         now = datetime.now(tz=UTC)
         document.update(mtime=now)
-        # Enforce using "now" for ctime when not set
+        # Enforce using "now" for btime/ctime when not set
+        if document.get("btime") is None:
+            document.update(btime=now)
         if document.get("ctime") is None:
             document.update(ctime=now)
         logging.info(
