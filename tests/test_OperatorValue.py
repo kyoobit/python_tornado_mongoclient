@@ -193,7 +193,7 @@ class TestOperatorValue(unittest.TestCase):
         field, value = operator_value("field", "$in:a,b;$nin:c,d")
         print(f"field: {field!r}, value: {value!r}")
         self.assertEqual(field, "field")
-        self.assertEqual(value, {"$in": ["a","b"], "$nin": ["c","d"]})
+        self.assertEqual(value, {"$in": ["a", "b"], "$nin": ["c", "d"]})
 
     def test_element_operator_exists(self):
         field, value = operator_value("field", "$exists:value")

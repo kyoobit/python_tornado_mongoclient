@@ -7,9 +7,11 @@ from pathlib import Path
 # https://www.tornadoweb.org/en/stable/
 import tornado.web
 from tornado.log import access_log
+from tornado import version as tornado_verison
 
 # https://pymongo.readthedocs.io/en/stable/
 from pymongo import AsyncMongoClient
+from pymongo import version as pymongo_verison
 
 from mongo_count_documents import CountDocumentsHandler
 from mongo_delete_one import DeleteOneHandler
@@ -69,15 +71,32 @@ class PingHandler(tornado.web.RequestHandler):
 
 
 class HealthCheckHandler(tornado.web.RequestHandler):
-    def get(self, *args, **kwargs):
+    async def get(self, *args, **kwargs):
         name = f"{Path(__file__).name} -"
         logging.debug(f"{name} get - *args: {args!r}")
         logging.debug(f"{name} get - **kwargs: {kwargs!r}")
 
+        response = {"okay": False}
+
+        # Use the application database document collection
+        # https://pymongo.readthedocs.io/en/stable/api/pymongo/asynchronous/collection.html
+        collection = self.settings.get("collection")
+
+        # Execute a minimal query
+        result = await collection.find_one({}, {"_id": 1})
+        if not isinstance(result, dict):
+            raise TypeError("Unexpected result when querying the database!")
+
         if self.settings.get("debug", False):
             self.set_header("X-Debug", "route=HealthCheckHandler.get")
+            response.update(tornado=tornado_verison)
+            response.update(pymongo=pymongo_verison)
 
-        raise NotImplementedError("HealthCheckHandler, ...work to do!")
+        # Made it this far, ...must be okay?
+        response.update(okay=True)
+
+        # Return okay
+        self.write(response)
 
 
 def make_app(*args, **kwargs):
