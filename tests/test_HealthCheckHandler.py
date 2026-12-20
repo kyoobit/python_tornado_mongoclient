@@ -1,9 +1,8 @@
+import json
 import sys
 
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
-
-import pytest
 
 # https://www.tornadoweb.org/en/stable/
 import tornado
@@ -28,16 +27,20 @@ class TestHealthCheckHandler(tornado.testing.AsyncHTTPTestCase):
         mock_collection.database = mock_database
         mock_collection.name = "mock_collection"
 
-        # Mock cursor instance
-        mock_cursor = MagicMock()
-        mock_cursor.name = "mock_cursor"
-        mock_cursor.to_list = AsyncMock(return_value=[{"_id": "mock_document"}])
+        # Mock collection find_one method to return a document
+        mock_collection.find_one = AsyncMock(return_value={"_id": "mock_document"})
 
-        # Mock collection find_one method to return a cursor
-        mock_collection.find_one = MagicMock(return_value=mock_cursor)
+        return make_app(mock_collection=mock_collection, debug=True)
 
-        return make_app(mock_collection=mock_collection)
-
-    @pytest.mark.skip(reason="Not implemented yet")
     def test_healthcheck(self):
-        raise NotImplementedError("...work to do")
+        # Make the HTTP request
+        response = self.fetch("/healthcheck")
+        # Check response code for the expected value
+        self.assertEqual(response.code, 200)
+        # The response body must be in valid JSON format
+        response_json = json.loads(response.body)
+        print(f"response_json: {response_json!r}")
+        # Check response JSON for expected values
+        self.assertEqual(response_json.get("okay"), True)
+        self.assertIsNotNone(response_json.get("pymongo"))
+        self.assertIsNotNone(response_json.get("tornado"))

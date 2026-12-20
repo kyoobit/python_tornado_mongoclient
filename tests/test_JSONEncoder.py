@@ -109,7 +109,9 @@ class TestJSONEncoder(unittest.TestCase):
         encoder = ExtendedJSONEncoder()
         start_line = tornado.httputil.parse_request_start_line("GET /test HTTP/1.1")
         headers = tornado.httputil.HTTPHeaders({"Host": "test"})
-        http_server_request = tornado.httputil.HTTPServerRequest(headers=headers, start_line=start_line)
+        http_server_request = tornado.httputil.HTTPServerRequest(
+            headers=headers, start_line=start_line
+        )
         value = encoder.default(http_server_request)
         print(f"value: {value!r}")
         # Check the query values for expected values

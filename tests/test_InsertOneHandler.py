@@ -135,7 +135,6 @@ class TestInsertOneHandler(tornado.testing.AsyncHTTPTestCase):
             self.assertEqual(response_json["document"]["key"], "value")
             self.assertIsInstance(response_json["result"][0], dict)
 
-
     def test_insert_one_bad__id(self):
         for path, options, status_code in [
             # REQUEST: (path:str, options:dict, status_code:int)
@@ -151,8 +150,7 @@ class TestInsertOneHandler(tornado.testing.AsyncHTTPTestCase):
 
             # The response body must be in valid JSON format
             print(f"{response.body=}")
-            self.assertEqual(response.body, b'')
-
+            self.assertEqual(response.body, b"")
 
     def test_insert_one_random__id(self):
         for path, options, status_code in [
